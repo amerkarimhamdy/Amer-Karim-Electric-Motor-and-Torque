@@ -1,0 +1,10 @@
+{
+  "name": "amer-karim-electric-motor-and-torque",
+  "version": "1.0.0",
+  "description": "The electric motor in Arabic: torque on a coil, the back emf that limits the current, the mechanical power, the speed and the efficiency",
+  "main": "lib.js",
+  "scripts": { "test": "node --test" },
+  "keywords": ["physics", "electric motor", "torque", "back emf", "arabic", "thanawiya"],
+  "author": "Amer Karim",
+  "license": "MIT"
+}
