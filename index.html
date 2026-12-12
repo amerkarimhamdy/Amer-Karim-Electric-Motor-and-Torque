@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عامر كريم · الموتور الكهربي والعزم</title>
+<meta name="description" content="الموتور الكهربي: العزم على الملف، والجهد العكسي اللي بيحدد التيار، والقدرة الميكانيكية، والسرعة، والكفاءة.">
+<meta name="author" content="Amer Karim">
+<style>
+  :root { --ink:#4b3d57; --dim:#8d7f99; --pink:#c2648f; --lilac:#9b7ad0; --line:rgba(196,160,205,.32); --glass:rgba(255,255,255,.62); }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; color:var(--ink); line-height:1.75;
+    font-family:"Segoe UI", Tahoma, "Noto Naskh Arabic", system-ui, sans-serif;
+    background:
+      radial-gradient(760px 520px at 88% -8%, #fbe0ee 0%, rgba(251,224,238,0) 62%),
+      radial-gradient(680px 520px at 6% 12%, #e6dcfb 0%, rgba(230,220,251,0) 60%),
+      radial-gradient(900px 700px at 50% 108%, #e3f0fd 0%, rgba(227,240,253,0) 65%),
+      linear-gradient(180deg, #fffafd 0%, #f8f3fe 52%, #f4f8ff 100%);
+    background-attachment:fixed;
+  }
+  header { max-width:860px; margin:0 auto; padding:44px 20px 6px; text-align:center; }
+  h1 { margin:0 0 8px; font-size:26px; font-weight:600; }
+  h1 span { color:var(--pink); }
+  .sub { margin:0 auto; max-width:660px; color:var(--dim); font-size:14.5px; }
+  main { max-width:860px; margin:0 auto; padding:8px 20px 40px; }
+  .card, .pick {
+    background:var(--glass); border:1px solid rgba(255,255,255,.9); border-radius:22px;
+    padding:20px 22px; margin:18px 0; box-shadow:0 12px 34px rgba(150,116,176,.13);
+    backdrop-filter:blur(14px) saturate(1.15); -webkit-backdrop-filter:blur(14px) saturate(1.15);
+  }
+  .pick { display:flex; flex-wrap:wrap; gap:12px 18px; align-items:center; margin-bottom:6px; }
+  .pick strong { font-weight:600; font-size:15px; }
+  .card h2 { margin:0 0 2px; font-size:18px; font-weight:600; }
+  .card p.hint { margin:0 0 14px; color:var(--dim); font-size:13.5px; }
+  input[type=number] {
+    font-family:"Cascadia Mono", Consolas, "Courier New", monospace; font-size:15px; color:var(--ink);
+    background:rgba(255,255,255,.85); border:1px solid var(--line); border-radius:14px;
+    padding:9px 12px; width:104px; direction:ltr; text-align:left;
+  }
+  input[type=number]:focus { outline:2px solid rgba(194,100,143,.35); outline-offset:1px; }
+  .row { display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; }
+  .field { display:flex; align-items:center; gap:7px; font-size:14px; }
+  .ltr { direction:ltr; unicode-bidi:isolate; font-family:"Cascadia Mono", Consolas, "Courier New", monospace; }
+  .out { display:grid; gap:10px; grid-template-columns:1fr; margin-top:14px; }
+  @media (min-width:660px) { .out.two { grid-template-columns:1fr 1fr; } .out.three { grid-template-columns:1fr 1fr 1fr; } }
+  .cell { background:rgba(255,255,255,.72); border:1px solid var(--line); border-radius:14px; padding:10px 14px; }
+  .cell .k { color:var(--dim); font-size:12.5px; }
+  .cell .v { font-size:17px; color:#5d4b6b; direction:ltr; text-align:left; font-family:"Cascadia Mono", Consolas, "Courier New", monospace; }
+  .cell .v b { color:var(--pink); font-weight:600; }
+  .msg { min-height:20px; font-size:13.5px; margin-top:10px; }
+  .msg.bad { color:#c2517a; }
+  .msg.good { color:#6f8f76; }
+  footer { max-width:860px; margin:0 auto; padding:0 20px 44px; color:var(--dim); font-size:12.5px; text-align:center; }
+  @media (max-width:520px) { h1 { font-size:21px; } .card, .pick { padding:16px; border-radius:18px; } input[type=number] { width:88px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>عامر كريم <span>· الموتور الكهربي والعزم</span></h1>
+  <p class="sub">الملف بيلف بين مغناطيسين، والعزم بيعتمد على الزاوية. ولما الموتور يلف بيطلع جهد عكسي هو اللي بيحافظ على التيار في حدود آمنة.</p>
+</header>
+
+<main>
+  <section class="pick">
+    <strong>الملف</strong>
+    <span class="field"><label for="n">عدد اللفات</label><input type="number" id="n" value="50" step="5"></span>
+    <span class="field"><label for="b">كثافة الفيض (T)</label><input type="number" id="b" value="0.4" step="0.05"></span>
+    <span class="field"><label for="i">التيار (A)</label><input type="number" id="i" value="2" step="0.5"></span>
+    <span class="field"><label for="a">مساحة الملف (cm²)</label><input type="number" id="a" value="100" step="10"></span>
+    <span class="field"><label for="ang">الزاوية (درجة)</label><input type="number" id="ang" value="90" step="15"></span>
+  </section>
+
+  <section class="card">
+    <h2>١. العزم على الملف</h2>
+    <p class="hint"><span class="ltr">τ = N B I A sin θ</span>، وأقصى عزم لما الملف يكون موازي للفيض.</p>
+    <div class="out three">
+      <div class="cell"><div class="k">العزم عند الزاوية (N·m)</div><div class="v" id="tauOut">-</div></div>
+      <div class="cell"><div class="k">أقصى عزم (N·m)</div><div class="v" id="peakOut">-</div></div>
+      <div class="cell"><div class="k">العزم المتوسط (N·m)</div><div class="v" id="avgOut">-</div></div>
+    </div>
+    <div class="msg" id="note1"></div>
+  </section>
+
+  <section class="card">
+    <h2>٢. الجهد العكسي والقدرة</h2>
+    <p class="hint"><span class="ltr">V = E_b + I R</span>: الجزء اللي بيفضل بعد المقاومة هو اللي بيتحول حركة.</p>
+    <div class="row">
+      <span class="field"><label for="vcc">جهد التغذية (V)</label><input type="number" id="vcc" value="12" step="1"></span>
+      <span class="field"><label for="r">مقاومة الملف (Ω)</label><input type="number" id="r" value="2" step="0.5"></span>
+    </div>
+    <div class="out three">
+      <div class="cell"><div class="k">الجهد العكسي (V)</div><div class="v" id="ebOut">-</div></div>
+      <div class="cell"><div class="k">القدرة الداخلة (W)</div><div class="v" id="pinOut">-</div></div>
+      <div class="cell"><div class="k">القدرة الميكانيكية (W)</div><div class="v" id="pmechOut">-</div></div>
+      <div class="cell"><div class="k">الفقد في المقاومة (W)</div><div class="v" id="lossOut">-</div></div>
+      <div class="cell"><div class="k">الكفاءة</div><div class="v" id="effOut">-</div></div>
+    </div>
+    <div class="msg" id="note2"></div>
+  </section>
+
+  <section class="card">
+    <h2>٣. السرعة</h2>
+    <p class="hint"><span class="ltr">E_b = N B A ω</span>: الجهد العكسي بيعتمد على سرعة اللف، فكل ما يلف أسرع يقل التيار.</p>
+    <div class="out two">
+      <div class="cell"><div class="k">السرعة الزاوية (rad/s)</div><div class="v" id="omegaOut">-</div></div>
+      <div class="cell"><div class="k">السرعة (rpm)</div><div class="v" id="rpmOut">-</div></div>
+    </div>
+    <div class="msg" id="note3"></div>
+  </section>
+</main>
+
+<footer>
+  كل الأرقام من <span class="ltr">lib.js</span>، نفس الملف اللي الاختبارات بتشتغل عليه · مشروع من <b>عامر كريم</b> · <span class="ltr">MIT</span>
+</footer>
+
+<script src="lib.js?v=20261212"></script>
+<script>
+(function () {
+  function $(id) { return document.getElementById(id); }
+  function iso(t) { return '\u2066' + t + '\u2069'; }
+  function fmt(v) {
+    if (Object.is(v, -0)) v = 0;
+    if (Math.abs(v) < 1e-9) return '0';
+    if (Math.abs(v) >= 1e6 || Math.abs(v) < 1e-3) return v.toExponential(3);
+    return String(Number(v.toPrecision(5)));
+  }
+  function bad(ids, msgId, err) {
+    ids.forEach(function (id) { $(id).textContent = '-'; });
+    var n = $(msgId); n.textContent = err.message; n.className = 'msg bad';
+  }
+  function good(msgId, text) { var n = $(msgId); n.textContent = text; n.className = 'msg good'; }
+
+  var lastCircuit = null;
+
+  function runTorque() {
+    try {
+      var t = Motor.torque(Number($('n').value), Number($('b').value), Number($('i').value), Number($('a').value), Number($('ang').value));
+      $('tauOut').innerHTML = '<b>' + fmt(t.torque) + '</b>';
+      $('peakOut').textContent = fmt(t.peak);
+      $('avgOut').textContent = fmt(t.average);
+      good('note1', 'عند ' + iso(fmt(Number($('ang').value)) + '°') + ' العزم ' + iso(fmt(t.torque) + ' N·m') + '، وأقصى عزم ممكن ' + iso(fmt(t.peak) + ' N·m') + '.');
+    } catch (e) { bad(['tauOut', 'peakOut', 'avgOut'], 'note1', e); }
+  }
+
+  function runCircuit() {
+    try {
+      var c = Motor.circuit(Number($('vcc').value), Number($('r').value), Number($('i').value));
+      lastCircuit = c;
+      $('ebOut').innerHTML = '<b>' + fmt(c.backEmf) + '</b>';
+      $('pinOut').textContent = fmt(c.inputPower);
+      $('pmechOut').textContent = fmt(c.mechanicalPower);
+      $('lossOut').textContent = fmt(c.copperLoss);
+      $('effOut').textContent = fmt(c.efficiency * 100) + ' %';
+      good('note2', 'من ' + iso(fmt(Number($('vcc').value)) + ' V') + ' بيتبقى ' + iso(fmt(c.backEmf) + ' V') + ' جهد عكسي، والقدرة الميكانيكية ' + iso(fmt(c.mechanicalPower) + ' W') + ' من ' + iso(fmt(c.inputPower) + ' W') + '.');
+    } catch (e) { bad(['ebOut', 'pinOut', 'pmechOut', 'lossOut', 'effOut'], 'note2', e); }
+  }
+
+  function runSpeed() {
+    try {
+      var eb = lastCircuit ? lastCircuit.backEmf : Number($('vcc').value);
+      var s = Motor.speed(Number($('n').value), Number($('b').value), Number($('a').value), eb);
+      $('omegaOut').innerHTML = '<b>' + fmt(s.omegaRad) + '</b>';
+      $('rpmOut').textContent = fmt(s.rpm);
+      good('note3', 'الجهد العكسي ' + iso(fmt(eb) + ' V') + ' بيعني سرعة ' + iso(fmt(s.omegaRad) + ' rad/s') + '، أي ' + iso(fmt(s.rpm) + ' rpm') + '.');
+    } catch (e) { bad(['omegaOut', 'rpmOut'], 'note3', e); }
+  }
+
+  function all() { runTorque(); runCircuit(); runSpeed(); }
+  ['n', 'b', 'i', 'a', 'ang', 'vcc', 'r'].forEach(function (id) { $(id).addEventListener('input', all); });
+  all();
+})();
+</script>
+</body>
+</html>
